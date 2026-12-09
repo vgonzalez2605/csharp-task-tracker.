@@ -16,5 +16,20 @@ namespace DeveloperTraining
             TaskItem task = new TaskItem(title);
             _tasks.Add(task);
         }
+
+        public IReadOnlyList<TaskItem> GetTasks()
+        {
+           return _tasks.AsReadOnly();
+        }
+
+        public void CompleteTask(int number)
+        {
+            _tasks[number].MarkComplete();
+            if (number < 1 || number > _tasks.Count)
+            {
+                return;
+            }
+        }
+
     }
 }

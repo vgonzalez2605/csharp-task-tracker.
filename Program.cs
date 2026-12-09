@@ -27,7 +27,7 @@ namespace DeveloperTraining
                 switch (choice)
                 {
                     case "1":
-                        PrintTasks(tasks);
+                        PrintTasks(manager.GetTasks());
                         break;
 
                     case "2":
@@ -54,7 +54,7 @@ namespace DeveloperTraining
 
         }
 
-        public static void PrintTasks(List<TaskItem> tasks)
+        public static void PrintTasks(IReadOnlyList<TaskItem> tasks)
         {
 
             for (int i = 0; i < tasks.Count; i++)
