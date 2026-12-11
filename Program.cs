@@ -8,16 +8,7 @@ namespace DeveloperTraining
     {
         static void Main(string[] args)
         {
-            List<TaskItem> tasks = new List<TaskItem>();
-
             TaskManager manager = new TaskManager();
-            TaskItem task = new TaskItem("Learn C#");
-            TaskItem task2 = new TaskItem("Practice Git");
-
-            
-            tasks.Add(task);
-            tasks.Add(task2);
-
 
             while (true)
             {
@@ -35,7 +26,7 @@ namespace DeveloperTraining
                         break;
 
                     case "3":
-                        CompleteTask(tasks);
+                        CompleteTask(manager);
                         break;
 
                     case "4":
@@ -86,20 +77,20 @@ namespace DeveloperTraining
             manager.AddTask(title);
         }
 
-        public static void CompleteTask(List<TaskItem> tasks)
+        public static void CompleteTask(TaskManager manager)
         {
-            PrintTasks(tasks);
+            PrintTasks(manager.GetTasks());
             Console.Write("Enter the task number to complete: ");
             string? input = Console.ReadLine();
             bool success = int.TryParse(input, out int taskNumber);
 
-            if (!success || taskNumber < 1 || taskNumber > tasks.Count)
+            if (!success || taskNumber < 1 || taskNumber > manager.GetTasks().Count)
             {
                 Console.WriteLine("Invalid task number");
                 return;
             }
 
-            tasks[taskNumber - 1].MarkComplete();
+            manager.CompleteTask(taskNumber);
             Console.WriteLine("Task is completed successfully!");
 
         }

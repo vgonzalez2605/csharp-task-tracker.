@@ -24,10 +24,14 @@ namespace DeveloperTraining
 
         public void CompleteTask(int number)
         {
-            _tasks[number].MarkComplete();
+            
             if (number < 1 || number > _tasks.Count)
             {
                 return;
+            }
+            else
+            {
+                _tasks[number-1].MarkComplete();
             }
         }
 
